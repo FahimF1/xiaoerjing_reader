@@ -49,6 +49,17 @@ pip install -r requirements.txt
 python3 web/build.py node_modules NotoSerifCJK-Bold.ttc
 ```
 
+## License and credit
+
+- **Code:** MIT. Keep the copyright notice in every copy.
+- **Model** (`model/xiaoerjing.json`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Free for non-commercial use, with credit. Details are in [`model/LICENSE.md`](model/LICENSE.md).
+- **Commercial use of the model or of the reader page:** needs a separate license from Fahim Karim. Please [ask first](https://github.com/FahimF1/xiaoerjing_reader/issues).
+- **Other people's work** keeps its own license. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+If you publish something you read with this tool, please credit it:
+
+> Read with the Xiao'erjing reader by Fahim Karim, github.com/FahimF1/xiaoerjing_reader
+
 ## Source
 
 The pages are from Ma Zhenwu's 1995 Quran with Arabic, Xiao'erjing and Chinese text (古兰经, 宗教文化出版社), viewed at https://archive.org/details/20241115_20241115_1438. No scans and no typed text from the book are kept in this repository. The sample page is typed by us and is not from the book. This is an independent research project.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this reader, its model or its readings, please cite it."
+type: software
+title: "Xiao'erjing reader"
+abstract: "A working prototype that reads Xiao'erjing (Chinese in Arabic letters) and types out its sounds. Runs in the browser, offline once open."
+authors:
+  - family-names: Karim
+    given-names: Fahim
+url: "https://fahimf1.github.io/xiaoerjing_reader/"
+repository-code: "https://github.com/FahimF1/xiaoerjing_reader"
+date-released: "2026-12-31"
