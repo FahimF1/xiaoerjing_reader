@@ -1,0 +1,13 @@
+private/
+gt.txt
+exam.json
+pages/
+level/
+ln/
+*.pt
+*.png
+*.jpg
+*.jpeg
+!web/sample.png
+node_modules/
+__pycache__/

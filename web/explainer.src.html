@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How the Xiao'erjing reader works</title>
+<meta name="description" content="A film in seven steps, a sound builder and honest test scores for a small model that reads Chinese written in Arabic letters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@@CSS@@
+#c{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 50px #02120f99;cursor:pointer;background:#041d1a}
+#film{margin-top:30px}#seek{flex:1 1 200px;height:46px;accent-color:var(--gold)}
+#cap{min-height:3.1em;font-size:22px;margin:16px 0 8px}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;margin-top:20px}.years div{border-top:5px solid var(--gold);padding-top:10px}.years b{font-size:36px;line-height:1.1;display:block;color:var(--gold)}
+.big{font-size:clamp(46px,8vw,84px);font-weight:800;line-height:1}
+.rows{display:grid;gap:14px;margin:16px 0}.rows>div{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:20px}
+.track{height:34px;background:#0a2b2614;border-radius:3px}.track i{display:block;height:34px;background:#1c7a63;border-radius:3px;transition:width .6s}.best{font-weight:800}.best .track i{background:#b36b00}
+svg{display:block;width:100%;height:320px;overflow:visible}svg text{font:17px Ale,Georgia,serif;fill:var(--ink)}#tip{min-height:1.6em;margin:6px 0 0}
+#syl .bar button{font:30px/1.6 Sch,serif;min-width:74px;justify-content:center;padding:2px 14px}
+.eq{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:18px 0 6px;font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.1}.eq .ar{font:clamp(60px,9vw,96px)/1.5 Sch,serif}.eq i{font-style:normal;background:var(--ink);color:#fff;padding:8px 16px;border-radius:4px}.eq .han{font:clamp(50px,7vw,80px)/1.2 Han,serif}
+details{border-top:2px solid #0a2b2644;padding:12px 0}summary{cursor:pointer;font-weight:800;font-size:22px;min-height:36px}pre{overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--ink);color:#fbf1d6;padding:14px;border-radius:4px;margin:8px 0}
+@media(max-width:560px){.rows>div{grid-template-columns:minmax(0,1fr) 60px}.rows .track{grid-column:1/-1;grid-row:2}#film{margin-top:20px}}
+</style></head><body>
+<header class="hero"><canvas id="sky" aria-hidden="true"></canvas><div><span class="tag">Working prototype</span><h1>How a computer began to read Xiao'erjing</h1><p>Chinese words, Arabic letters, and a small model that turns them into sounds.</p></div></header>
+<main>
+<section id="film"><canvas id="c" width="1920" height="1080" role="img" aria-label="Animated film in seven steps. The words under it say what each step shows."></canvas>
+<p id="cap"></p><div class="bar"><button id="play" class="main">Play the film</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film"></div><div class="bar" id="steps"></div></section>
+
+<h2>Whose writing is this?</h2>
+<p>Xiao'erjing means “children's script”. The Hui and other Muslims of China used Arabic letters to write the Chinese they spoke. It was taught in mosque schools, and people who could not read Chinese characters used it for notes and letters.</p>
+<div class="years"><div><b>1500s</b>Mosque schools grow in China, and this way of writing takes shape.</div><div><b>1958</b>China adopts pinyin, the Latin spelling now taught in schools.</div><div><b>1995</b>Ma Zhenwu's Quran is published with Arabic, Xiao'erjing and Chinese on every page.</div><div><b>Today</b>A small number of people still use it, mostly in the northwest.</div></div>
+
+<h2>Build a sound</h2>
+<p>Pick a syllable. The model learned 23 starts and 32 ends, and puts them together.</p>
+<div class="sheet" id="syl"><div class="bar" id="pick" dir="rtl"></div><div class="eq" id="eq" aria-live="polite"></div><p class="note" id="eqn"></p></div>
+
+<h2>93 of 100 sounds, on pages it had never seen</h2>
+<p>The test is 20 lines from four pages that were locked away before round 2 training. Pick a view.</p>
+<div class="two"><div class="sheet"><div class="bar" id="k"><button data-v="r" aria-pressed="true">Round by round</button><button data-v="p" aria-pressed="false">Page by page</button></div><div class="rows" id="rows"></div><p class="note" id="kn"></p></div>
+<div class="sheet"><h3>Half the misses are new words</h3><p class="big">18 of 424</p><p>sounds in the test never appeared in training. The model had almost no chance with them, and they make up about half of what it missed. More pages will help most here.</p></div></div>
+
+<h2>How it learned</h2>
+<p>It studied 115 real lines, about 200 times over. In the second half it also got made-up lines, cut and joined from the real ones, so rare sounds came up more often. Move across the chart to read a point.</p>
+<div class="sheet"><svg id="curve" role="img" aria-label="Sounds wrong on a practice page during training. It falls from 100 percent to about 8 percent."></svg><p id="tip">Sounds wrong on the practice page fell from 100% to about 8%.</p><p class="note">This is one of two models, on one practice page. The reader uses both models together. Quote the test score above.</p></div>
+
+<h2>The code, in six files</h2><div class="sheet" id="code"></div>
+
+<h2>If someone asks you</h2>
+<div class="two"><div class="sheet"><h3>Is there a chatbot inside?</h3><p>No. It is a small reading model, 2.6 MB in all. It runs in the page and works without internet.</p></div>
+<div class="sheet"><h3>Where are the tones?</h3><p>The script does not mark them, so the reader leaves them out. They come back once the sounds are turned into Chinese characters. That is a later step.</p></div>
+<div class="sheet"><h3>Does it translate?</h3><p>No. It gives the sounds only. Never use it as Quran text or as a translation, because it makes mistakes.</p></div>
+<div class="sheet"><h3>Can I trust the 93?</h3><p>Treat it as early. An AI typed the answers, using the Chinese line on the page as a guide. No Xiao'erjing expert has checked them, and every page is by one writer.</p></div>
+<div class="sheet"><h3>Will it read my family's letters?</h3><p>Probably not well. Spelling and handwriting change from person to person, and this model knows one hand. If you have pages you may share, they would help.</p></div>
+<div class="sheet"><h3>Are the pages here?</h3><p>No. The scans and the typed answers are not on this site. You can see the book on <a href="https://archive.org/details/20241115_20241115_1438" rel="noopener">archive.org</a>.</p></div></div>
+
+<h2>What comes next</h2>
+<p>An expert checks the test answers. Then come pages by other writers, and after that the step from sounds to Chinese characters.</p>
+<p>Can you read Xiao'erjing, or do you know someone who can? <a href="https://github.com/FahimF1/xiaoerjing_reader/issues" rel="noopener">Tell us on the project page</a>.</p>
+<p><a href="index.html">Try the reader</a></p>
+<p><strong>Made by Fahim Karim</strong>, with assistance from Claude AI on the code and the typed answers.</p>
+</main>
+<script>
+@@SCENE@@
+{
+const $=i=>document.getElementById(i);hero($('sky'));
+@@FILM@@
+@@CHARTS@@
+}
+</script></body></html>
